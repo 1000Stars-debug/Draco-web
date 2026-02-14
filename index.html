@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draco EC</title>
+    <style>
+        /* --- Libadwaita Design Tokens --- */
+        :root {
+            --window-bg: #fafafa;
+            --view-bg: #ffffff;
+            --text-color: rgba(0, 0, 0, 0.8);
+            --text-secondary: rgba(0, 0, 0, 0.55);
+            --accent-bg: #3584e4;
+            --accent-fg: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.12);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --radius-l: 12px;
+            --font-main: 'Cantarell', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --code-bg: #1e1e1e;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --window-bg: #242424;
+                --view-bg: #1e1e1e;
+                --text-color: rgba(255, 255, 255, 0.85);
+                --text-secondary: rgba(255, 255, 255, 0.55);
+                --accent-bg: #3584e4;
+                --card-bg: #383838;
+                --border-color: rgba(255, 255, 255, 0.08);
+                --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--window-bg);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 16px;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .clamp {
+            width: 100%;
+            max-width: 800px;
+            padding: 0 12px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 80px 20px 60px; }
+        .hero-logo { width: 128px; height: 128px; margin-bottom: 24px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15)); }
+        h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 40px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 8px 20px; border-radius: 9999px; font-weight: 700;
+            text-decoration: none; transition: all 0.2s ease; font-size: 0.95rem; border: none;
+        }
+        .btn-primary { background-color: var(--accent-bg); color: var(--accent-fg); }
+        .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); margin-left: 8px; }
+        .btn-secondary:hover { background-color: var(--border-color); }
+
+        /* Boxed Lists */
+        .boxed-list-title {
+            font-size: 0.9rem; font-weight: 700; color: var(--text-secondary);
+            text-transform: uppercase; margin: 40px 12px 10px; letter-spacing: 0.5px;
+        }
+        .boxed-list {
+            background-color: var(--card-bg); border-radius: var(--radius-l);
+            border: 1px solid var(--border-color); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 40px;
+        }
+        .boxed-row { display: flex; align-items: flex-start; padding: 16px 20px; border-bottom: 1px solid var(--border-color); }
+        .boxed-row:last-child { border-bottom: none; }
+        .row-icon { font-size: 1.2rem; margin-right: 16px; width: 24px; text-align: center; margin-top: 2px; }
+        .row-content { flex-grow: 1; }
+        .row-title { font-weight: 600; display: block; margin-bottom: 4px; }
+        .row-subtitle { font-size: 0.9rem; color: var(--text-secondary); display: block; line-height: 1.4; }
+
+        /* Terminal Styling */
+        .terminal {
+            background-color: var(--code-bg); color: #d4d4d4; padding: 20px;
+            font-family: 'Monospace', 'Courier New', monospace; font-size: 0.85rem;
+            border-top: 1px solid var(--border-color); user-select: text; overflow-x: auto;
+        }
+        .prompt { color: #3584e4; font-weight: bold; margin-right: 8px; user-select: none; }
+        .comment { color: #6a9955; display: block; margin-top: 16px; margin-bottom: 4px; font-weight: bold; }
+        .comment:first-child { margin-top: 0; }
+        .cmd { display: block; margin-bottom: 4px; }
+
+        footer { margin-top: auto; padding: 40px 0; text-align: center; font-size: 0.85rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); width: 100%; }
+        a { color: var(--accent-bg); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <main class="clamp">
+        <section class="hero">
+            <img src="dragon.svg" alt="Draco Logo" class="hero-logo">
+            <h1>Draco EC</h1>
+            <p class="subtitle">Complete control for your MSI Laptop on Linux.</p>
+            <div>
+                <a href="draco.flatpak" download class="btn btn-primary">Download App</a>
+                <a href="#install" class="btn btn-secondary">Installation Guide</a>
+            </div>
+        </section>
+
+        <div class="boxed-list-title">Features</div>
+        <div class="boxed-list">
+            <div class="boxed-row">
+                <div class="row-icon">⚡</div>
+                <div class="row-content">
+                    <span class="row-title">Shift Modes</span>
+                    <span class="row-subtitle">Switch between Eco, Comfort, Sport, and Turbo.</span>
+                </div>
+            </div>
+            <div class="boxed-row">
+                <div class="row-icon">❄️</div>
+                <div class="row-content">
+                    <span class="row-title">Fan Control</span>
+                    <span class="row-subtitle">Cooler Boost and custom fan profiles.</span>
+                </div>
+            </div>
+            <div class="boxed-row">
+                <div class="row-icon">🔋</div>
+                <div class="row-content">
+                    <span class="row-title">Battery Health</span>
+                    <span class="row-subtitle">Set charge thresholds to extend battery life.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="boxed-list-title" id="install">1. Driver Installation (Required)</div>
+        <div class="boxed-list">
+            <div class="boxed-row">
+                <div class="row-icon">⚠️</div>
+                <div class="row-content">
+                    <span class="row-title">Prerequisites</span>
+                    <span class="row-subtitle">
+                        Kernel 6.5+ required. Run <code>uname -r</code> to check.<br>
+                        Install the <b>msi-ec</b> driver by BeardOverflow using DKMS.
+                    </span>
+                    <div style="margin-top: 10px;">
+                        <a href="https://github.com/BeardOverflow/msi-ec" target="_blank" class="btn btn-secondary" style="font-size: 0.8rem; margin:0;">View GitHub Repo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="terminal">
+                <span class="comment"># A. Install Dependencies (Choose your Distro)</span>
+                
+                <span class="comment"># Ubuntu / Pop!_OS / Mint</span>
+                <span class="cmd"><span class="prompt">$</span> sudo apt install build-essential linux-headers-generic dkms</span>
+                
+                <span class="comment"># Debian</span>
+                <span class="cmd"><span class="prompt">$</span> sudo apt install build-essential linux-headers-amd64 dkms</span>
+
+                <span class="comment"># Fedora</span>
+                <span class="cmd"><span class="prompt">$</span> sudo dnf install kernel-devel dkms</span>
+
+                <span class="comment"># Arch Linux</span>
+                <span class="cmd"><span class="prompt">$</span> sudo pacman -S --needed base-devel linux-headers dkms</span>
+
+                <span class="comment"># B. Clone & Install (Standard Method)</span>
+                <span class="cmd"><span class="prompt">$</span> git clone https://github.com/BeardOverflow/msi-ec</span>
+                <span class="cmd"><span class="prompt">$</span> cd msi-ec</span>
+                <span class="cmd"><span class="prompt">$</span> sudo make dkms-install</span>
+
+                <span class="comment"># C. Final Step</span>
+                <span class="cmd"><span class="prompt">$</span> sudo reboot</span>
+            </div>
+        </div>
+
+        <div class="boxed-list-title">Alternative Driver Methods</div>
+        <div class="boxed-list">
+            <div class="boxed-row">
+                <div class="row-icon">📦</div>
+                <div class="row-content">
+                    <span class="row-title">Arch Linux (AUR)</span>
+                    <span class="row-subtitle">Easier method for Arch users.</span>
+                </div>
+            </div>
+            <div class="terminal">
+                <span class="cmd"><span class="prompt">$</span> yay -S msi-ec-dkms-git</span>
+            </div>
+            <div class="boxed-row">
+                <div class="row-icon">❄️</div>
+                <div class="row-content">
+                    <span class="row-title">NixOS</span>
+                    <span class="row-subtitle">Add to your configuration.nix</span>
+                </div>
+            </div>
+            <div class="terminal">
+                <span class="cmd">boot.extraModulePackages = [ config.boot.kernelPackages.msi-ec ];</span>
+                <span class="cmd">boot.kernelModules = [ "msi-ec" ];</span>
+            </div>
+        </div>
+
+        <div class="boxed-list-title">2. Install Draco EC Application</div>
+        <div class="boxed-list">
+            <div class="boxed-row">
+                <div class="row-icon">🚀</div>
+                <div class="row-content">
+                    <span class="row-title">Install Flatpak Bundle</span>
+                    <span class="row-subtitle">Download the file above and install it.</span>
+                </div>
+            </div>
+            <div class="terminal">
+                <span class="comment"># Install</span>
+                <span class="cmd"><span class="prompt">$</span> flatpak install draco-ec.flatpak</span>
+                
+                <span class="comment"># Run</span>
+                <span class="cmd"><span class="prompt">$</span> flatpak run com.sreeranj.draco-ec</span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Designed with Libadwaita principles.</p>
+        <p style="margin-top: 8px;">&copy; 2023 Draco EC Project</p>
+    </footer>
+
+</body>
+</html>
